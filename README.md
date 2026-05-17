@@ -33,10 +33,11 @@ Charts: Chart.js
 6. Search Feature : Search tickets by customer name and displays status and details.
 
 **Screenshots:**
-Dashboard overview , after adding data:
+
+**Dashboard overview , after adding data:**
 <img width="1800" height="1031" alt="customer-ticket" src="https://github.com/user-attachments/assets/9df50a67-c4cf-4534-95e5-978cd87d7eb7" />
 
-Searching a data using name of the customer:
+**Searching a customer and displaying the details of his ticket:**
 <img width="1792" height="655" alt="image" src="https://github.com/user-attachments/assets/83f8fd25-dd52-4400-a36c-c90cfeea06b5" />
 
 
