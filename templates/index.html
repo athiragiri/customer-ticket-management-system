@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Customer Service Ticket System</h1>
+
+<p>
+Total: {{ total }} |
+Open: {{ open_t }} |
+In Progress: {{ progress }} |
+Resolved: {{ resolved }}
+</p>
+
+<a href="/add">Add Ticket</a> |
+<a href="/search">Search</a>
+
+<hr>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Issue</th>
+        <th>Status</th>
+        <th>Actions</th>
+        <th>Resolution Days</th>
+    </tr>
+
+    {% for t in tickets %}
+    <tr>
+        <td>{{ t.name }}</td>
+        <td>{{ t.category }}</td>
+        <td>{{ t.issue }}</td>
+        <td>{{ t.status }}</td>
+        <td>
+            <a href="/update/{{ t.id }}/Open">Open</a> |
+            <a href="/update/{{ t.id }}/In Progress">In Progress</a> |
+            <a href="/update/{{ t.id }}/Resolved">Resolved</a>
+        </td>
+        <td>
+            {% if t.resolution_days is not none %}
+                {{ t.resolution_days }} days
+            {% else %}
+                -
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Status Overview</h3>
+
+<div style="width: 250px; height: 250px; margin: auto;">
+    <canvas id="chart"></canvas>
+</div>
+
+<script>
+const ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Open', 'In Progress', 'Resolved'],
+        datasets: [{
+            data: [
+                {{ open_t }},
+                {{ progress }},
+                {{ resolved }}
+            ],
+            backgroundColor: ['red', 'orange', 'green']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+</script>
+
+</body>
+</html>
